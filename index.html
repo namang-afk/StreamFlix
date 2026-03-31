@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StreamFlix – Watch Movies & Trailers</title>
+    <meta name="description" content="Browse trending movies, watch trailers, and build your watchlist — all in one place.">
+    <meta name="theme-color" content="#141414">
+    <link rel="manifest" href="manifest.json">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav id="navbar">
+        <div class="nav-left">
+            <div class="logo" id="logo">STREAMFLIX</div>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#" class="active" data-filter="all">Home</a></li>
+                <li><a href="#" data-filter="trending">Trending</a></li>
+                <li><a href="#" data-filter="action">Action</a></li>
+                <li><a href="#" data-filter="comedy">Comedy</a></li>
+                <li><a href="#" data-filter="drama">Drama</a></li>
+                <li><a href="#" data-filter="scifi">Sci-Fi</a></li>
+                <li><a href="#" data-filter="mylist">My List</a></li>
+            </ul>
+        </div>
+        <div class="nav-right">
+            <select id="lang-selector" class="lang-selector" title="Language">
+                <option value="en-US">🇺🇸 EN</option>
+                <option value="hi-IN">🇮🇳 HI</option>
+                <option value="es-ES">🇪🇸 ES</option>
+                <option value="fr-FR">🇫🇷 FR</option>
+                <option value="de-DE">🇩🇪 DE</option>
+                <option value="ja-JP">🇯🇵 JA</option>
+                <option value="ko-KR">🇰🇷 KO</option>
+                <option value="zh-CN">🇨🇳 ZH</option>
+                <option value="pt-BR">🇧🇷 PT</option>
+                <option value="it-IT">🇮🇹 IT</option>
+            </select>
+            <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme" title="Toggle light/dark mode">
+                <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+                <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            </button>
+            <div class="search-box" id="search-box">
+                <button class="search-toggle" id="search-toggle" aria-label="Search">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><path d="M21 21l-4.35-4.35"></path></svg>
+                </button>
+                <input type="text" id="search-input" placeholder="Search movies..." autocomplete="off">
+            </div>
+            <div class="profile-icon" id="profile-icon">
+                <div class="avatar">S</div>
+            </div>
+        </div>
+    </nav>
+
+    <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Menu">
+        <span></span><span></span><span></span>
+    </button>
+
+    <section class="hero" id="hero">
+        <div class="hero-bg" id="hero-bg"></div>
+        <div class="hero-video-container" id="hero-video-container"></div>
+        <div class="hero-gradient"></div>
+        <div class="hero-content" id="hero-content">
+            <span class="hero-tag">Featured</span>
+            <h1 class="hero-title" id="hero-title"></h1>
+            <p class="hero-desc" id="hero-desc"></p>
+            <div class="hero-meta" id="hero-meta"></div>
+            <div class="hero-buttons">
+                <button class="btn btn-play" id="hero-play">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                    Play
+                </button>
+                <button class="btn btn-info" id="hero-info">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                    More Info
+                </button>
+                <button class="btn btn-add-list" id="hero-add-list" title="Add to My List">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                </button>
+            </div>
+        </div>
+        <button class="hero-mute-btn" id="hero-mute-btn" title="Toggle sound">
+            <svg class="icon-muted" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+            <svg class="icon-unmuted" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+        </button>
+    </section>
+
+    <main class="content" id="content"></main>
+
+    <div class="modal-overlay" id="modal-overlay">
+        <div class="modal" id="modal">
+            <button class="modal-close" id="modal-close" aria-label="Close">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+            <div class="modal-video" id="modal-video"></div>
+            <div class="modal-details" id="modal-details">
+                <div class="modal-header-row">
+                    <h2 class="modal-title" id="modal-title"></h2>
+                    <button class="modal-add-list" id="modal-add-list" title="Add to My List">
+                        <svg class="icon-plus" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                        <svg class="icon-check" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </button>
+                </div>
+                <div class="modal-meta" id="modal-meta"></div>
+                <p class="modal-desc" id="modal-description"></p>
+                <div class="modal-badges" id="modal-badges"></div>
+                <div class="similar-section" id="similar-section">
+                    <h3 class="similar-title">More Like This</h3>
+                    <div class="similar-grid" id="similar-grid"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="search-results-overlay" id="search-results-overlay">
+        <div class="search-results-container" id="search-results-container">
+            <h2>Search Results</h2>
+            <div class="search-results-grid" id="search-results-grid"></div>
+            <p class="no-results" id="no-results">No movies found. Try a different search.</p>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <div class="pwa-banner" id="pwa-banner">
+        <span>📲 Install StreamFlix as an app!</span>
+        <button id="pwa-install-btn">Install</button>
+        <button id="pwa-dismiss-btn" class="pwa-dismiss">✕</button>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2026 StreamFlix. Powered by TMDB. Trailers from YouTube.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
