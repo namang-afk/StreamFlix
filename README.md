@@ -2,7 +2,7 @@
 A Netflix-inspired movie browsing web app built using JavaScript and TMDB API.
 
 ## 📸 Screenshot
-![Homepage](<img width="1918" height="971" alt="image" src="https://github.com/user-attachments/assets/72521d83-b634-4559-9bb1-50210e3e8dec" />)
+![Homepage](https://github.com/namang-afk/StreamFlix/blob/main/Screenshot%202026-03-31%20222623.png?raw=true)
 
 ## Features
 * Browse trending and genre-based movies
